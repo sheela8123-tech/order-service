@@ -8,22 +8,22 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.orderservice.kafka.service.OrderService;
 import com.orderservice.request.OrderRequest;
-import com.orderservice.service.OrderService;
-
 
 
 @RestController
 @RequestMapping("/order")
 public class OrderController {
 
+
 	@Autowired
 	OrderService orderService;
-	
-	@PostMapping("/placeorder")
-	public ResponseEntity createOrder(@RequestBody OrderRequest orderRequest)
-	{
-		orderService.createOrde(orderRequest);
-	return ResponseEntity.ok(HttpStatus.OK);
-	}
+
+	@PostMapping("/place")
+	public String placeOrder(@RequestBody OrderRequest orderRequest) {
+		System.out.println("OrderController.placeOrder()::::::::::::::::::;");
+		String response = orderService.createOrder(orderRequest);
+		return response;
+}
 }

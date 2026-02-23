@@ -1,21 +1,21 @@
 package com.orderservice.request;
 
 public class OrderRequest {
-
-	private String name;
-	private int price;
+	
+	private String itemName;
+	private String description;
 	private String status;
-	public String getName() {
-		return name;
+	public String getItemName() {
+		return itemName;
 	}
-	public void setName(String name) {
-		this.name = name;
+	public void setItemName(String itemName) {
+		this.itemName = itemName;
 	}
-	public int getPrice() {
-		return price;
+	public String getDescription() {
+		return description;
 	}
-	public void setPrice(int price) {
-		this.price = price;
+	public void setDescription(String description) {
+		this.description = description;
 	}
 	public String getStatus() {
 		return status;
@@ -23,5 +23,6 @@ public class OrderRequest {
 	public void setStatus(String status) {
 		this.status = status;
 	}
-
+	
+	
 }
